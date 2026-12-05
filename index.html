@@ -24,11 +24,11 @@
     }
 
     .header {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       border-radius: 16px;
-      padding: 12px 20px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -61,14 +61,15 @@
 
     button {
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 9px 15px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -102,13 +103,13 @@
       background: #059669;
     }
 
-    .btn-qa {
+    .btn-big-q {
       background: #6366f1;
       color: #fff;
       box-shadow: 0 4px 10px rgba(99, 102, 241, 0.35);
     }
 
-    .btn-qa:hover:not(:disabled) {
+    .btn-big-q:hover:not(:disabled) {
       background: #4f46e5;
     }
 
@@ -137,89 +138,10 @@
       padding: 9px 12px;
     }
 
-    .qa-panel {
-      width: 100%;
-      max-width: 1100px;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 14px;
-      padding: 12px 18px;
-      margin-bottom: 10px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-      border-left: 6px solid #f59e0b;
-    }
-
-    .qa-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .qa-tag {
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .qa-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #1e293b;
-    }
-
-    .btn-sm:hover:not(:disabled) {
-      background: #e2e8f0;
-    }
-
-    .btn-ans {
-      background: #0284c7;
-      color: #fff;
-    }
-
-    .btn-ans:hover:not(:disabled) {
-      background: #0369a1;
-    }
-
-    .qa-question {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.45;
-    }
-
-    .qa-answer {
-      margin-top: 8px;
-      background: #ecfdf5;
-      border: 1.5px dashed #10b981;
-      color: #065f46;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      display: none;
-    }
-
-    .qa-answer.show {
-      display: block;
-    }
-
     .leaderboard-bar {
       width: 100%;
-      max-width: 1100px;
-      background: rgba(15, 23, 42, 0.78);
+      max-width: 1120px;
+      background: rgba(15, 23, 42, 0.8);
       color: #fff;
       border-radius: 12px;
       padding: 8px 16px;
@@ -249,7 +171,7 @@
     .track-wrapper {
       position: relative;
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
       border-radius: 18px;
       border: 4px solid #bae6fd;
@@ -353,7 +275,7 @@
     }
 
     .duck-tag {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
       padding: 3px 9px;
       border-radius: 999px;
@@ -387,7 +309,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -397,7 +319,7 @@
 
     .modal-overlay.show {
       display: flex;
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     @keyframes fadeIn {
@@ -405,114 +327,168 @@
       to { opacity: 1; }
     }
 
-    .modal-card {
+    .stage-card {
       background: #ffffff;
-      border-radius: 22px;
-      max-width: 460px;
+      border-radius: 26px;
+      max-width: 720px;
       width: 100%;
-      padding: 24px 20px;
+      padding: 26px 24px;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-      border: 4px solid #facc15;
-      animation: popUp 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-      max-height: 90vh;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 5px solid #facc15;
+      animation: popUp 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      max-height: 92vh;
       overflow-y: auto;
     }
 
     @keyframes popUp {
-      from { transform: scale(0.8); opacity: 0; }
+      from { transform: scale(0.85); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
-    .winner-crown {
-      font-size: 3.2rem;
-      margin-bottom: 4px;
-    }
-
-    .modal-card h2 {
-      color: #b45309;
-      font-size: 1.18rem;
-      margin-bottom: 8px;
-    }
-
-    .winner-name-box {
-      background: #fef9c3;
-      border: 2px dashed #eab308;
-      border-radius: 14px;
-      padding: 12px;
-      margin: 10px 0 12px;
-    }
-
-    .winner-number {
-      display: inline-block;
-      background: #ef4444;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 2px 12px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-
-    .winner-cn {
-      font-size: 2rem;
-      font-weight: 900;
-      color: #0f172a;
-      letter-spacing: 2px;
-    }
-
-    .modal-q-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: left;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-    }
-
-    .modal-q-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #0369a1;
-      margin-bottom: 3px;
-    }
-
-    .modal-q-body {
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .modal-a-body {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #cbd5e1;
-      color: #047857;
-      font-weight: 700;
-      display: none;
-    }
-
-    .modal-a-body.show {
-      display: block;
-    }
-
-    .modal-actions {
+    .stage-top-badge {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .winner-pill {
+      background: #fef9c3;
+      border: 2px solid #eab308;
+      color: #92400e;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .q-num-pill {
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .big-question-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2.5px solid #38bdf8;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin: 12px 0 16px;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .big-question-text {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.65;
+      white-space: pre-line;
+      text-align: left;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .big-answer-box {
+      background: #ecfdf5;
+      border: 2.5px dashed #10b981;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      color: #065f46;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.5;
+      display: none;
+      text-align: left;
+    }
+
+    .big-answer-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .big-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .big-actions button {
+      padding: 13px 12px;
+      font-size: 1rem;
+      border-radius: 14px;
+    }
+
+    .btn-reveal-ans {
+      background: #0284c7;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-reveal-ans:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    .btn-next-question {
+      background: #6366f1;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-next-question:hover:not(:disabled) {
+      background: #4f46e5;
+    }
+
+    .btn-race-again {
+      background: #f59e0b;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-race-again:hover:not(:disabled) {
+      background: #d97706;
+    }
+
+    .sub-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
     }
 
-    .modal-actions button {
-      justify-content: center;
-      width: 100%;
-      padding: 10px 14px;
-      font-size: 0.94rem;
+    .btn-ghost-sm {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 10px;
     }
 
-    .editor-modal-card {
+    .btn-ghost-sm:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .editor-card {
+      background: #ffffff;
+      border-radius: 22px;
       max-width: 560px;
+      width: 100%;
+      padding: 22px 20px;
       text-align: left;
-      border-color: #0284c7;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 4px solid #0284c7;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .editor-top {
@@ -524,8 +500,7 @@
 
     .editor-top h2 {
       color: #0369a1;
-      margin: 0;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
     }
 
     .field {
@@ -543,10 +518,10 @@
     .field input,
     .field textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-family: inherit;
     }
 
@@ -579,24 +554,10 @@
       font-size: 0.85rem;
     }
 
-    .q-row-info {
-      flex: 1;
-    }
-
-    .q-row-q {
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .q-row-a {
-      color: #059669;
-      margin-top: 2px;
-    }
-
-    .q-row-actions {
-      display: flex;
-      gap: 4px;
-    }
+    .q-row-info { flex: 1; }
+    .q-row-q { font-weight: 700; color: #0f172a; white-space: pre-line; }
+    .q-row-a { color: #059669; margin-top: 4px; }
+    .q-row-actions { display: flex; gap: 4px; }
 
     .btn-edit-item {
       background: #fef3c7;
@@ -626,7 +587,9 @@
       .duck-icon { font-size: 1.45rem; }
       .duck-tag { font-size: 0.8rem; padding: 2px 7px; }
       .finish-line { right: 34px; }
-      .qa-question { font-size: 0.98rem; }
+      .big-question-text { font-size: 1.18rem; }
+      .big-answer-box { font-size: 1.05rem; }
+      .big-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -640,25 +603,12 @@
     </div>
     <div class="controls">
       <button class="btn-sound" id="btn-sound" title="声音开关">🔊 声音</button>
+      <button class="btn-big-q" id="btn-open-stage">❓ 打开题框</button>
       <button class="btn-edit" id="btn-open-editor">✏️ 编辑题目</button>
       <button class="btn-start" id="btn-start">🏁 开始比赛</button>
       <button class="btn-reset" id="btn-reset">🔄 重新开始</button>
       <button class="btn-restore" id="btn-restore" style="display:none;">↩️ 恢复全部15人</button>
     </div>
-  </div>
-    <!-- Câu hỏi & đáp án tiếng Trung -->
-  <div class="qa-panel">
-    <div class="qa-top">
-      <span class="qa-tag" id="qa-index-badge">第 1 / 5 题</span>
-      <div class="qa-btns">
-        <button class="btn-sm" id="btn-prev-q">⬅️ 上一题</button>
-        <button class="btn-sm" id="btn-next-q">下一题 ➡️</button>
-        <button class="btn-sm" id="btn-rand-q">🎲 随机抽题</button>
-        <button class="btn-sm btn-ans" id="btn-toggle-ans">👁️ 显示答案</button>
-      </div>
-    </div>
-    <div class="qa-question" id="qa-question-text">请说出“物流管理”的拼音和意思。</div>
-    <div class="qa-answer" id="qa-answer-text">答案：wù liú guǎn lǐ — 物流管理。</div>
   </div>
 
   <div class="leaderboard-bar">
@@ -674,51 +624,52 @@
     <div class="finish-line" id="finish-line"></div>
     <div class="lanes" id="lanes-container"></div>
   </div>
-
-  <!-- Bảng thông báo người chiến thắng -->
-  <div class="modal-overlay" id="winner-modal">
-    <div class="modal-card">
-      <div class="winner-crown">👑🦆🎉</div>
-      <h2>恭喜幸运儿！请回答问题</h2>
-      <div class="winner-name-box">
-        <div class="winner-number" id="winner-id">2 号</div>
-        <div class="winner-cn" id="winner-name">阮金安</div>
+  <div class="modal-overlay" id="stage-modal">
+    <div class="stage-card">
+      <div class="stage-top-badge">
+        <span class="winner-pill" id="stage-winner-badge">👑 2 号 · 阮金安</span>
+        <span class="q-num-pill" id="stage-q-num">第 1 / 6 题</span>
       </div>
 
-      <div class="modal-q-box">
-        <div class="modal-q-title" id="modal-q-title">当前题目：</div>
-        <div class="modal-q-body" id="modal-q-body"></div>
-        <div class="modal-a-body" id="modal-a-body"></div>
+      <div class="big-question-box">
+        <div class="big-question-text" id="stage-question-text"></div>
       </div>
 
-      <div class="modal-actions">
-        <button class="btn-qa" id="btn-modal-ans">👁️ 显示 / 隐藏答案</button>
-        <button class="btn-start" id="btn-replay-keep">🔄 再来一局（保留名单）</button>
-        <button class="btn-reset" id="btn-replay-remove">✂️ 再来一局（去掉刚中奖的人）</button>
+      <div class="big-answer-box" id="stage-answer-box"></div>
+
+      <div class="big-actions">
+        <button class="btn-reveal-ans" id="btn-stage-ans">👁️ 显示答案</button>
+        <button class="btn-next-question" id="btn-stage-next">➡️ 下一题</button>
+        <button class="btn-race-again" id="btn-stage-race">🔄 再来一局</button>
+      </div>
+
+      <div class="sub-actions">
+        <button class="btn-ghost-sm" id="btn-stage-remove-winner">✂️ 去掉中奖者并再来一局</button>
+        <button class="btn-ghost-sm" id="btn-stage-edit">✏️ 修改/添加题目</button>
+        <button class="btn-ghost-sm" id="btn-stage-close">✖ 关闭窗口</button>
       </div>
     </div>
   </div>
 
-  <!-- Bảng thêm / sửa / xóa câu hỏi & đáp án tiếng Trung -->
   <div class="modal-overlay" id="editor-modal">
-    <div class="modal-card editor-modal-card">
+    <div class="editor-card">
       <div class="editor-top">
         <h2>✏️ 修改 / 添加中文题目与答案</h2>
-        <button class="btn-sm" id="btn-close-editor">✖ 关闭</button>
+        <button class="btn-ghost-sm" id="btn-close-editor">✖ 关闭</button>
       </div>
 
       <div class="field">
         <label for="q-input">中文题目</label>
-        <input type="text" id="q-input" placeholder="输入中文题目..." />
+        <textarea id="q-input" rows="4" placeholder="输入中文题目和选项..."></textarea>
       </div>
 
       <div class="field">
-        <label for="a-input">中文答案</label>
-        <textarea id="a-input" rows="2" placeholder="输入参考答案..."></textarea>
+        <label for="a-input">答案</label>
+        <input type="text" id="a-input" placeholder="例如：C. 八月十五" />
       </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-start" id="btn-save-qa" style="flex:1; justify-content:center;">💾 保存题目</button>
+        <button class="btn-start" id="btn-save-qa" style="flex:1;">💾 保存题目</button>
         <button class="btn-restore" id="btn-cancel-edit" style="display:none;">取消修改</button>
         <button class="btn-restore" id="btn-reset-qa">↩️ 恢复默认</button>
       </div>
@@ -726,7 +677,8 @@
       <div class="q-manager-list" id="q-manager-list"></div>
     </div>
   </div>
-    <script>
+
+  <script>
     const INITIAL_STUDENTS = [
       { id: 2,  name: "阮金安" },
       { id: 3,  name: "黄氏深" },
@@ -747,28 +699,32 @@
 
     const DEFAULT_QA = [
       {
-        q: "请说出“物流管理”的拼音和意思。",
-        a: "wù liú guǎn lǐ — 物流管理。"
+        q: "1. 中秋节是农历几月几日？\nA. 正月初一\nB. 五月初五\nC. 八月十五\nD. 九月初九",
+        a: "C. 八月十五"
       },
       {
-        q: "“供应链”和“产业链”有什么区别？",
-        a: "供应链侧重企业间商品、信息与资金的流转协同；产业链侧重上下游产业分工。"
+        q: "2. 中秋节最常吃的食物是什么？\nA. 饺子\nB. 月饼\nC. 粽子\nD. 汤圆",
+        a: "B. 月饼"
       },
       {
-        q: "请用“不仅……而且……”造一个句子。",
-        a: "中文不仅很有意思，而且对我们的工作和学习也很有帮助。"
+        q: "3. 中秋节人们通常会做什么？\nA. 赏月\nB. 游泳\nC. 滑雪\nD. 爬山",
+        a: "A. 赏月"
       },
       {
-        q: "“实事求是”是什么意思？",
-        a: "按照实际情况办事，不弄虚作假。"
+        q: "4. 中秋节象征着什么？\nA. 团圆\nB. 分别\nC. 旅行\nD. 工作",
+        a: "A. 团圆"
       },
       {
-        q: "请说出两个表示“提高效率”的中文词语。",
-        a: "提高效率、事半功倍、优化流程。"
+        q: "5. 中秋节晚上，天空中通常能看到什么？\nA. 太阳\nB. 彩虹\nC. 圆月\nD. 星星",
+        a: "C. 圆月"
+      },
+      {
+        q: "6. 中秋节是中国的什么节日？\nA. 传统节日\nB. 儿童节\nC. 劳动节\nD. 国庆节",
+        a: "A. 传统节日"
       }
     ];
 
-    const QA_STORAGE_KEY = "duck_race_e_class_qa_v2";
+    const QA_STORAGE_KEY = "duck_race_e_class_midautumn_v1";
 
     function loadQA() {
       try {
@@ -818,17 +774,12 @@
     const timerDisplayEl = document.getElementById("timer-display");
     const top3DisplayEl = document.getElementById("top3-display");
 
-    const qaIndexBadge = document.getElementById("qa-index-badge");
-    const qaQuestionText = document.getElementById("qa-question-text");
-    const qaAnswerText = document.getElementById("qa-answer-text");
-    const btnToggleAns = document.getElementById("btn-toggle-ans");
-
-    const winnerModal = document.getElementById("winner-modal");
-    const winnerIdEl = document.getElementById("winner-id");
-    const winnerNameEl = document.getElementById("winner-name");
-    const modalQTitle = document.getElementById("modal-q-title");
-    const modalQBody = document.getElementById("modal-q-body");
-    const modalABody = document.getElementById("modal-a-body");
+    const stageModal = document.getElementById("stage-modal");
+    const stageWinnerBadge = document.getElementById("stage-winner-badge");
+    const stageQNum = document.getElementById("stage-q-num");
+    const stageQuestionText = document.getElementById("stage-question-text");
+    const stageAnswerBox = document.getElementById("stage-answer-box");
+    const btnStageAns = document.getElementById("btn-stage-ans");
 
     const editorModal = document.getElementById("editor-modal");
     const qInput = document.getElementById("q-input");
@@ -845,15 +796,16 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderQA() {
+    function renderStageQA() {
+      stageWinnerBadge.textContent = lastWinner
+        ? `👑 ${lastWinner.id} 号 · ${lastWinner.name}`
+        : "🦆 中秋节知识竞答";
+
       if (qaList.length === 0) {
-        qaIndexBadge.textContent = "无题目";
-        qaQuestionText.textContent = "点击“编辑题目”添加中文题目。";
-        qaAnswerText.textContent = "";
-        qaAnswerText.classList.remove("show");
-        modalQBody.textContent = "暂无题目";
-        modalABody.textContent = "";
-        modalABody.classList.remove("show");
+        stageQNum.textContent = "暂无题目";
+        stageQuestionText.textContent = "请点击下方“修改/添加题目”录入中文题目。";
+        stageAnswerBox.textContent = "";
+        stageAnswerBox.classList.remove("show");
         return;
       }
 
@@ -861,23 +813,23 @@
       if (currentQIdx < 0) currentQIdx = qaList.length - 1;
 
       const cur = qaList[currentQIdx];
-      qaIndexBadge.textContent = `第 ${currentQIdx + 1} / ${qaList.length} 题`;
-      qaQuestionText.textContent = cur.q;
-      qaAnswerText.textContent = `答案：${cur.a || "（暂无答案）"}`;
-
-      modalQTitle.textContent = `当前题目（第 ${currentQIdx + 1} 题）：`;
-      modalQBody.textContent = cur.q;
-      modalABody.textContent = `答案：${cur.a || "（暂无答案）"}`;
+      stageQNum.textContent = `第 ${currentQIdx + 1} / ${qaList.length} 题`;
+      stageQuestionText.textContent = cur.q;
+      stageAnswerBox.textContent = `答案：${cur.a || "（暂无答案）"}`;
 
       if (showAns) {
-        qaAnswerText.classList.add("show");
-        modalABody.classList.add("show");
-        btnToggleAns.textContent = "🙈 隐藏答案";
+        stageAnswerBox.classList.add("show");
+        btnStageAns.textContent = "🙈 隐藏答案";
       } else {
-        qaAnswerText.classList.remove("show");
-        modalABody.classList.remove("show");
-        btnToggleAns.textContent = "👁️ 显示答案";
+        stageAnswerBox.classList.remove("show");
+        btnStageAns.textContent = "👁️ 显示答案";
       }
+    }
+
+    function openStageModal() {
+      showAns = false;
+      renderStageQA();
+      stageModal.classList.add("show");
     }
 
     function renderManagerList() {
@@ -892,7 +844,7 @@
         row.className = "q-row";
         row.innerHTML = `
           <div class="q-row-info">
-            <div class="q-row-q">${idx + 1}. ${escapeHtml(item.q)}</div>
+            <div class="q-row-q">${escapeHtml(item.q)}</div>
             <div class="q-row-a">答案：${escapeHtml(item.a || "无")}</div>
           </div>
           <div class="q-row-actions">
@@ -922,7 +874,7 @@
           if (editingIdx === idx) resetEditorForm();
           if (currentQIdx >= qaList.length) currentQIdx = 0;
           saveQA();
-          renderQA();
+          renderStageQA();
           renderManagerList();
         });
       });
@@ -935,7 +887,8 @@
       btnSaveQa.textContent = "💾 保存题目";
       btnCancelEdit.style.display = "none";
     }
-          function initAudio() {
+
+    function initAudio() {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
@@ -1001,7 +954,7 @@
       cancelAnimationFrame(animationId);
       clearInterval(quackInterval);
       isRacing = false;
-      winnerModal.classList.remove("show");
+      stageModal.classList.remove("show");
       stopConfetti();
 
       activeCountEl.textContent = activeStudents.length;
@@ -1127,14 +1080,8 @@
       playWinFanfare();
       launchConfetti();
 
-      winnerIdEl.textContent = `${winner.id} 号`;
-      winnerNameEl.textContent = winner.name;
-
-      showAns = false;
-      renderQA();
-
       setTimeout(() => {
-        winnerModal.classList.add("show");
+        openStageModal();
       }, 350);
     }
 
@@ -1189,6 +1136,7 @@
 
     btnStart.addEventListener("click", startRace);
     btnReset.addEventListener("click", setupRace);
+    document.getElementById("btn-open-stage").addEventListener("click", openStageModal);
 
     btnRestore.addEventListener("click", () => {
       activeStudents = [...INITIAL_STUDENTS];
@@ -1200,11 +1148,24 @@
       btnSound.textContent = soundEnabled ? "🔊 声音" : "🔇 静音";
     });
 
-    document.getElementById("btn-replay-keep").addEventListener("click", () => {
-      setupRace();
+    btnStageAns.addEventListener("click", () => {
+      showAns = !showAns;
+      renderStageQA();
     });
 
-    document.getElementById("btn-replay-remove").addEventListener("click", () => {
+    document.getElementById("btn-stage-next").addEventListener("click", () => {
+      if (qaList.length === 0) return;
+      currentQIdx = (currentQIdx + 1) % qaList.length;
+      showAns = false;
+      renderStageQA();
+    });
+
+    document.getElementById("btn-stage-race").addEventListener("click", () => {
+      setupRace();
+      startRace();
+    });
+
+    document.getElementById("btn-stage-remove-winner").addEventListener("click", () => {
       if (lastWinner) {
         activeStudents = activeStudents.filter(s => s.id !== lastWinner.id);
         if (activeStudents.length === 0) {
@@ -1212,41 +1173,17 @@
         }
       }
       setupRace();
+      startRace();
     });
 
-    document.getElementById("btn-prev-q").addEventListener("click", () => {
-      if (qaList.length === 0) return;
-      currentQIdx = (currentQIdx - 1 + qaList.length) % qaList.length;
-      showAns = false;
-      renderQA();
+    document.getElementById("btn-stage-edit").addEventListener("click", () => {
+      resetEditorForm();
+      renderManagerList();
+      editorModal.classList.add("show");
     });
 
-    document.getElementById("btn-next-q").addEventListener("click", () => {
-      if (qaList.length === 0) return;
-      currentQIdx = (currentQIdx + 1) % qaList.length;
-      showAns = false;
-      renderQA();
-    });
-
-    document.getElementById("btn-rand-q").addEventListener("click", () => {
-      if (qaList.length <= 1) return;
-      let next = currentQIdx;
-      while (next === currentQIdx) {
-        next = Math.floor(Math.random() * qaList.length);
-      }
-      currentQIdx = next;
-      showAns = false;
-      renderQA();
-    });
-
-    btnToggleAns.addEventListener("click", () => {
-      showAns = !showAns;
-      renderQA();
-    });
-
-    document.getElementById("btn-modal-ans").addEventListener("click", () => {
-      showAns = !showAns;
-      renderQA();
+    document.getElementById("btn-stage-close").addEventListener("click", () => {
+      stageModal.classList.remove("show");
     });
 
     document.getElementById("btn-open-editor").addEventListener("click", () => {
@@ -1280,7 +1217,7 @@
       saveQA();
       showAns = false;
       resetEditorForm();
-      renderQA();
+      renderStageQA();
       renderManagerList();
     });
 
@@ -1290,11 +1227,11 @@
       showAns = false;
       saveQA();
       resetEditorForm();
-      renderQA();
+      renderStageQA();
       renderManagerList();
     });
 
-    renderQA();
+    renderStageQA();
     setupRace();
   </script>
 </body>
