@@ -1,10 +1,12 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đua Vịt May Mắn - E班</title>
+  <title>幸运赛鸭 - E班</title>
   <style>
+    /* Thiết lập chung và font chữ hỗ trợ tiếng Trung sắc nét */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -23,8 +25,9 @@
       overflow-x: hidden;
     }
 
+    /* Thanh tiêu đề và nút điều khiển chính */
     .header {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       width: 100%;
       max-width: 1100px;
       border-radius: 16px;
@@ -35,7 +38,7 @@
       align-items: center;
       gap: 10px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .title-area h1 {
@@ -62,8 +65,8 @@
     button {
       border: none;
       border-radius: 10px;
-      padding: 9px 16px;
-      font-size: 0.92rem;
+      padding: 9px 15px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
@@ -102,6 +105,26 @@
       background: #059669;
     }
 
+    .btn-qa {
+      background: #6366f1;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-qa:hover:not(:disabled) {
+      background: #4f46e5;
+    }
+
+    .btn-edit {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+    }
+
+    .btn-edit:hover:not(:disabled) {
+      background: #fde68a;
+    }
+
     .btn-restore {
       background: #e2e8f0;
       color: #334155;
@@ -117,10 +140,91 @@
       padding: 9px 12px;
     }
 
+    /* Khung câu hỏi & đáp án tiếng Trung phía trên đường đua */
+    .qa-panel {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border-left: 6px solid #f59e0b;
+    }
+
+    .qa-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .qa-tag {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .qa-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .btn-sm:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-ans {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .btn-ans:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+
+    .qa-answer {
+      margin-top: 8px;
+      background: #ecfdf5;
+      border: 1.5px dashed #10b981;
+      color: #065f46;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .qa-answer.show {
+      display: block;
+    }
+
+    /* Thanh đồng hồ bấm giờ & Top 3 dẫn đầu */
     .leaderboard-bar {
       width: 100%;
       max-width: 1100px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       color: #fff;
       border-radius: 12px;
       padding: 8px 16px;
@@ -136,7 +240,7 @@
     .top3 {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
     }
 
@@ -147,6 +251,7 @@
       font-weight: 600;
     }
 
+    /* Đường đua dưới nước màu xanh dương */
     .track-wrapper {
       position: relative;
       width: 100%;
@@ -159,7 +264,6 @@
       padding: 10px 0;
     }
 
-    /* Sóng nước chuyển động nhẹ */
     .water-waves {
       position: absolute;
       inset: 0;
@@ -197,7 +301,7 @@
     .finish-flag {
       position: absolute;
       top: 6px;
-      right: 24px;
+      right: 22px;
       background: #ef4444;
       color: #fff;
       font-size: 0.72rem;
@@ -218,7 +322,7 @@
 
     .lane {
       position: relative;
-      height: 44px;
+      height: 42px;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
@@ -235,14 +339,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.1s linear;
       will-change: left;
     }
 
     .duck-icon {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       display: inline-block;
-      transform: scaleX(-1); /* Quay mặt vịt sang phải */
+      transform: scaleX(-1);
       filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
       user-select: none;
     }
@@ -257,7 +360,7 @@
     }
 
     .duck-tag {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
       padding: 3px 9px;
       border-radius: 999px;
@@ -272,7 +375,6 @@
     }
 
     .duck-num {
-      background: #0284c7;
       color: #fff;
       font-size: 0.74rem;
       padding: 1px 6px;
@@ -289,7 +391,7 @@
       opacity: 1;
     }
 
-    /* Modal người chiến thắng */
+    /* Hộp thoại Modal chung */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -314,13 +416,15 @@
     .modal-card {
       background: #ffffff;
       border-radius: 22px;
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
-      padding: 26px 22px;
+      padding: 24px 20px;
       text-align: center;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
       border: 4px solid #facc15;
       animation: popUp 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     @keyframes popUp {
@@ -329,22 +433,22 @@
     }
 
     .winner-crown {
-      font-size: 3.4rem;
-      margin-bottom: 6px;
+      font-size: 3.2rem;
+      margin-bottom: 4px;
     }
 
     .modal-card h2 {
       color: #b45309;
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+      font-size: 1.18rem;
+      margin-bottom: 8px;
     }
 
     .winner-name-box {
       background: #fef9c3;
       border: 2px dashed #eab308;
       border-radius: 14px;
-      padding: 14px;
-      margin: 12px 0 18px;
+      padding: 12px;
+      margin: 10px 0 12px;
     }
 
     .winner-number {
@@ -352,30 +456,186 @@
       background: #ef4444;
       color: #fff;
       font-weight: 800;
-      font-size: 0.9rem;
-      padding: 3px 12px;
+      font-size: 0.88rem;
+      padding: 2px 12px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .winner-cn {
-      font-size: 2.1rem;
+      font-size: 2rem;
       font-weight: 900;
       color: #0f172a;
       letter-spacing: 2px;
     }
 
+    .modal-q-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .modal-q-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 3px;
+    }
+
+    .modal-q-body {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-a-body {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      color: #047857;
+      font-weight: 700;
+      display: none;
+    }
+
+    .modal-a-body.show {
+      display: block;
+    }
+
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .modal-actions button {
       justify-content: center;
       width: 100%;
-      padding: 11px 16px;
-      font-size: 0.96rem;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+    }
+
+    /* Giao diện bảng quản lý & chỉnh sửa câu hỏi */
+    .editor-modal-card {
+      max-width: 560px;
+      text-align: left;
+      border-color: #0284c7;
+    }
+
+    .editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .editor-top h2 {
+      color: #0369a1;
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #0284c7;
+    }
+
+    .editor-alert {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .editor-alert.show {
+      display: block;
+    }
+
+    .q-manager-list {
+      margin-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .q-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .q-row-info {
+      flex: 1;
+    }
+
+    .q-row-q {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .q-row-a {
+      color: #059669;
+      margin-top: 2px;
+    }
+
+    .q-row-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .btn-edit-item {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .btn-del-item {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border-radius: 6px;
     }
 
     #confetti-canvas {
@@ -386,61 +646,119 @@
     }
 
     @media (max-width: 640px) {
-      .lane { height: 38px; }
-      .duck-icon { font-size: 1.5rem; }
+      .lane { height: 36px; }
+      .duck-icon { font-size: 1.45rem; }
       .duck-tag { font-size: 0.8rem; padding: 2px 7px; }
       .finish-line { right: 34px; }
+      .qa-question { font-size: 0.98rem; }
     }
   </style>
 </head>
 <body>
   <canvas id="confetti-canvas"></canvas>
 
+  <!-- Thanh tiêu đề & nút điều khiển chính -->
   <div class="header">
     <div class="title-area">
-      <h1>🦆 Đua Vịt May Mắn (E班)</h1>
-      <p>Sĩ số tham gia: <strong id="active-count">13</strong> bạn (Đã loại số 1, 6, 7, 16)</p>
+      <h1>🦆 幸运赛鸭 (E班)</h1>
+      <p>参加人数：<strong id="active-count">15</strong> 人（已排除 1, 6, 7, 16 号）</p>
     </div>
     <div class="controls">
-      <button class="btn-sound" id="btn-sound" title="Bật/Tắt âm thanh">🔊 Âm thanh</button>
-      <button class="btn-start" id="btn-start">🏁 Bắt đầu đua</button>
-      <button class="btn-reset" id="btn-reset">🔄 Chơi lại</button>
-      <button class="btn-restore" id="btn-restore" style="display:none;">↩️ Khôi phục đủ 13 bạn</button>
+      <button class="btn-sound" id="btn-sound" title="声音开关">🔊 声音</button>
+      <button class="btn-edit" id="btn-open-editor">✏️ 编辑题目</button>
+      <button class="btn-start" id="btn-start">🏁 开始比赛</button>
+      <button class="btn-reset" id="btn-reset">🔄 重新开始</button>
+      <button class="btn-restore" id="btn-restore" style="display:none;">↩️ 恢复全部15人</button>
     </div>
   </div>
 
+  <!-- Khung câu hỏi & đáp án tiếng Trung ngay trên đường đua -->
+  <div class="qa-panel">
+    <div class="qa-top">
+      <span class="qa-tag" id="qa-index-badge">第 1 / 5 题</span>
+      <div class="qa-btns">
+        <button class="btn-sm" id="btn-prev-q">⬅️ 上一题</button>
+        <button class="btn-sm" id="btn-next-q">下一题 ➡️</button>
+        <button class="btn-sm" id="btn-rand-q">🎲 随机抽题</button>
+        <button class="btn-sm btn-ans" id="btn-toggle-ans">👁️ 显示答案</button>
+      </div>
+    </div>
+    <div class="qa-question" id="qa-question-text">请说出“物流管理”的拼音和意思。</div>
+    <div class="qa-answer" id="qa-answer-text">答案：wù liú guǎn lǐ — 物流管理。</div>
+  </div>
+
+  <!-- Thanh đồng hồ bấm giờ & Top 3 -->
   <div class="leaderboard-bar">
-    <div>⏱️ Thời gian: <strong id="timer-display">0.0s</strong></div>
+    <div>⏱️ 用时：<strong id="timer-display">0.0s</strong></div>
     <div class="top3" id="top3-display">
-      <span>Sẵn sàng xuất phát!</span>
+      <span>准备出发！</span>
     </div>
   </div>
 
+  <!-- Khung đường đua dưới nước màu xanh dương -->
   <div class="track-wrapper" id="track-wrapper">
     <div class="water-waves"></div>
-    <div class="finish-flag">ĐÍCH</div>
+    <div class="finish-flag">终点</div>
     <div class="finish-line" id="finish-line"></div>
     <div class="lanes" id="lanes-container"></div>
   </div>
 
-  <!-- Bảng thông báo người chiến thắng -->
+  <!-- Modal công bố người thắng cuộc kèm câu hỏi & 2 tùy chọn chơi lại -->
   <div class="modal-overlay" id="winner-modal">
     <div class="modal-card">
       <div class="winner-crown">👑🦆🎉</div>
-      <h2>XIN CHÚC MỪNG NGƯỜI MAY MẮN!</h2>
+      <h2>恭喜幸运儿！请回答问题</h2>
       <div class="winner-name-box">
-        <div class="winner-number" id="winner-id">Số 2</div>
+        <div class="winner-number" id="winner-id">2 号</div>
         <div class="winner-cn" id="winner-name">阮金安</div>
       </div>
+
+      <div class="modal-q-box">
+        <div class="modal-q-title" id="modal-q-title">当前题目：</div>
+        <div class="modal-q-body" id="modal-q-body"></div>
+        <div class="modal-a-body" id="modal-a-body"></div>
+      </div>
+
       <div class="modal-actions">
-        <button class="btn-start" id="btn-replay-keep">🔄 Chơi lại (Giữ nguyên danh sách)</button>
-        <button class="btn-reset" id="btn-replay-remove">✂️ Chơi lại (Loại bạn vừa trúng)</button>
+        <button class="btn-qa" id="btn-modal-ans">👁️ 显示 / 隐藏答案</button>
+        <button class="btn-start" id="btn-replay-keep">🔄 再来一局（保留名单）</button>
+        <button class="btn-reset" id="btn-replay-remove">✂️ 再来一局（去掉刚中奖的人）</button>
       </div>
     </div>
   </div>
 
+  <!-- Modal quản lý, thêm mới, sửa từng câu & xóa câu hỏi -->
+  <div class="modal-overlay" id="editor-modal">
+    <div class="modal-card editor-modal-card">
+      <div class="editor-top">
+        <h2>✏️ 修改 / 添加中文题目与答案</h2>
+        <button class="btn-sm" id="btn-close-editor">✖ 关闭</button>
+      </div>
+
+      <div class="editor-alert" id="editor-alert">请输入中文题目！</div>
+
+      <div class="field">
+        <label for="q-input">中文题目</label>
+        <input type="text" id="q-input" placeholder="输入中文题目..." />
+      </div>
+
+      <div class="field">
+        <label for="a-input">中文答案</label>
+        <textarea id="a-input" rows="2" placeholder="输入参考答案..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-start" id="btn-save-qa" style="flex:1; justify-content:center;">💾 保存题目</button>
+        <button class="btn-restore" id="btn-cancel-edit" style="display:none;">取消修改</button>
+        <button class="btn-restore" id="btn-reset-qa">↩️ 恢复默认</button>
+      </div>
+
+      <div class="q-manager-list" id="q-manager-list"></div>
+    </div>
+  </div>
+
   <script>
-    // Danh sách 13 thành viên (bỏ 1, 6, 7, 16) - chỉ dùng tên tiếng Trung
+    // Danh sách 15 bạn (đã bỏ số 1, 6, 7, 16) - chỉ hiển thị tên tiếng Trung kèm số thứ tự
     const INITIAL_STUDENTS = [
       { id: 2,  name: "阮金安" },
       { id: 3,  name: "黄氏深" },
@@ -454,13 +772,65 @@
       { id: 13, name: "张云英" },
       { id: 14, name: "武氏金莺" },
       { id: 15, name: "阮陈氏明理" },
-      { id: 17, name: "黄氏钗" }
+      { id: 17, name: "黄氏钗" },
+      { id: 18, name: "黄爱人" },
+      { id: 19, name: "陈家一" }
     ];
+
+    // Bộ câu hỏi & đáp án tiếng Trung mặc định
+    const DEFAULT_QA = [
+      {
+        q: "请说出“物流管理”的拼音和意思。",
+        a: "wù liú guǎn lǐ — 物流管理。"
+      },
+      {
+        q: "“供应链”和“产业链”有什么区别？",
+        a: "供应链侧重企业间商品、信息与资金的流转协同；产业链侧重上下游产业分工。"
+      },
+      {
+        q: "请用“不仅……而且……”造一个句子。",
+        a: "中文不仅很有意思，而且对我们的工作和学习也很有帮助。"
+      },
+      {
+        q: "“实事求是”是什么意思？",
+        a: "按照实际情况办事，不弄虚作假。"
+      },
+      {
+        q: "请说出两个表示“提高效率”的中文词语。",
+        a: "提高效率、事半功倍、优化流程。"
+      }
+    ];
+
+    const QA_STORAGE_KEY = "duck_race_e_class_qa_v2";
+
+    // Đọc danh sách câu hỏi từ localStorage
+    function loadQA() {
+      try {
+        const saved = localStorage.getItem(QA_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_QA];
+    }
+
+    // Lưu danh sách câu hỏi vào localStorage
+    function saveQA() {
+      try {
+        localStorage.setItem(QA_STORAGE_KEY, JSON.stringify(qaList));
+      } catch (e) {}
+    }
+
+    let qaList = loadQA();
+    let currentQIdx = 0;
+    let editingIdx = null;
+    let showAns = false;
 
     const TAG_COLORS = [
       "#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4",
       "#3b82f6", "#8b5cf6", "#ec4899", "#14b8a6", "#f43f5e",
-      "#6366f1", "#84cc16", "#d946ef"
+      "#6366f1", "#84cc16", "#d946ef", "#0ea5e9", "#f59e0b"
     ];
 
     let activeStudents = [...INITIAL_STUDENTS];
@@ -475,302 +845,5 @@
 
     const lanesContainer = document.getElementById("lanes-container");
     const trackWrapper = document.getElementById("track-wrapper");
-    const finishLineEl = document.getElementById("finish-line");
     const btnStart = document.getElementById("btn-start");
-    const btnReset = document.getElementById("btn-reset");
-    const btnRestore = document.getElementById("btn-restore");
-    const btnSound = document.getElementById("btn-sound");
-    const activeCountEl = document.getElementById("active-count");
-    const timerDisplayEl = document.getElementById("timer-display");
-    const top3DisplayEl = document.getElementById("top3-display");
-    const winnerModal = document.getElementById("winner-modal");
-    const winnerIdEl = document.getElementById("winner-id");
-    const winnerNameEl = document.getElementById("winner-name");
-
-    function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
-
-    function playQuack() {
-      if (!soundEnabled) return;
-      try {
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sawtooth";
-        const now = audioCtx.currentTime;
-        const baseFreq = 260 + Math.random() * 90;
-        osc.frequency.setValueAtTime(baseFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.06);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.75, now + 0.16);
-
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.18);
-      } catch (e) {}
-    }
-
-    function playWinFanfare() {
-      if (!soundEnabled) return;
-      try {
-        initAudio();
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          const start = audioCtx.currentTime + idx * 0.12;
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.14, start);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(start);
-          osc.stop(start + 0.36);
-        });
-      } catch (e) {}
-    }
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function setupRace() {
-      cancelAnimationFrame(animationId);
-      clearInterval(quackInterval);
-      isRacing = false;
-      winnerModal.classList.remove("show");
-      stopConfetti();
-
-      activeCountEl.textContent = activeStudents.length;
-      btnRestore.style.display = activeStudents.length < INITIAL_STUDENTS.length ? "inline-flex" : "none";
-      btnStart.disabled = activeStudents.length === 0;
-      timerDisplayEl.textContent = "0.0s";
-      top3DisplayEl.innerHTML = `<span>Sẵn sàng xuất phát!</span>`;
-
-      const shuffled = shuffleArray(activeStudents);
-      lanesContainer.innerHTML = "";
-      racers = [];
-
-      shuffled.forEach((student, index) => {
-        const color = TAG_COLORS[student.id % TAG_COLORS.length];
-        const lane = document.createElement("div");
-        lane.className = "lane";
-
-        const racerEl = document.createElement("div");
-        racerEl.className = "duck-racer";
-        racerEl.style.left = "10px";
-
-        racerEl.innerHTML = `
-          <span class="duck-icon">🦆</span>
-          <span class="duck-tag" style="border-color: ${color};">
-            <span class="duck-num" style="background: ${color};">${student.id}</span>
-            <span>${student.name}</span>
-          </span>
-          <span class="duck-boost">🔥</span>
-        `;
-
-        lane.appendChild(racerEl);
-        lanesContainer.appendChild(lane);
-
-        racers.push({
-          ...student,
-          el: racerEl,
-          x: 10,
-          speed: 1.6 + Math.random() * 0.7,
-          burstTimer: 0
-        });
-      });
-    }
-
-    function getFinishX() {
-      const trackWidth = trackWrapper.clientWidth;
-      const finishOffset = window.innerWidth <= 640 ? 42 : 58;
-      return trackWidth - finishOffset;
-    }
-
-    function startRace() {
-      if (isRacing || racers.length === 0) return;
-      initAudio();
-      playQuack();
-
-      isRacing = true;
-      btnStart.disabled = true;
-      startTime = performance.now();
-
-      racers.forEach(r => r.el.classList.add("racing"));
-
-      quackInterval = setInterval(() => {
-        if (isRacing && Math.random() < 0.65) playQuack();
-      }, 900);
-
-      function step(now) {
-        if (!isRacing) return;
-
-        const elapsed = ((now - startTime) / 1000).toFixed(1);
-        timerDisplayEl.textContent = `${elapsed}s`;
-
-        const finishX = getFinishX();
-        let winner = null;
-
-        racers.forEach(r => {
-          // Đổi tốc độ ngẫu nhiên tạo sự kịch tính
-          if (Math.random() < 0.06) {
-            r.speed = 1.2 + Math.random() * 2.4;
-            if (r.speed > 2.9) {
-              r.el.classList.add("boosting");
-            } else {
-              r.el.classList.remove("boosting");
-            }
-          }
-
-          // Điều chỉnh tốc độ tỷ lệ theo chiều rộng màn hình để cuộc đua kéo dài ~7-10 giây
-          const scaleFactor = Math.max(0.65, finishX / 900);
-          r.x += r.speed * scaleFactor;
-
-          const racerWidth = r.el.offsetWidth || 120;
-          const nosePos = r.x + racerWidth * 0.65;
-
-          r.el.style.left = `${r.x}px`;
-
-          if (nosePos >= finishX && !winner) {
-            winner = r;
-          }
-        });
-
-        // Cập nhật Top 3
-        const sorted = [...racers].sort((a, b) => b.x - a.x);
-        const topHtml = sorted.slice(0, 3).map((r, i) => {
-          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
-          return `<span class="badge-rank">${medal} ${r.id}.${r.name}</span>`;
-        }).join("");
-        top3DisplayEl.innerHTML = topHtml;
-
-        if (winner) {
-          finishRace(winner);
-          return;
-        }
-
-        animationId = requestAnimationFrame(step);
-      }
-
-      animationId = requestAnimationFrame(step);
-    }
-
-    function finishRace(winner) {
-      isRacing = false;
-      clearInterval(quackInterval);
-      racers.forEach(r => {
-        r.el.classList.remove("racing");
-        r.el.classList.remove("boosting");
-      });
-
-      lastWinner = winner;
-      playWinFanfare();
-      launchConfetti();
-
-      winnerIdEl.textContent = `Số ${winner.id}`;
-      winnerNameEl.textContent = winner.name;
-
-      setTimeout(() => {
-        winnerModal.classList.add("show");
-      }, 350);
-    }
-
-    // Hiệu ứng pháo giấy ăn mừng
-    const confettiCanvas = document.getElementById("confetti-canvas");
-    const ctx = confettiCanvas.getContext("2d");
-    let confettiParticles = [];
-    let confettiAnimId = null;
-
-    function launchConfetti() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-      confettiParticles = [];
-      const colors = ["#facc15", "#ef4444", "#3b82f6", "#10b981", "#ec4899", "#f97316"];
-      for (let i = 0; i < 120; i++) {
-        confettiParticles.push({
-          x: Math.random() * confettiCanvas.width,
-          y: Math.random() * confettiCanvas.height - confettiCanvas.height,
-          w: 7 + Math.random() * 6,
-          h: 10 + Math.random() * 8,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          vy: 2.5 + Math.random() * 4,
-          vx: -1.5 + Math.random() * 3,
-          rot: Math.random() * 360,
-          vRot: -4 + Math.random() * 8
-        });
-      }
-
-      function renderConfetti() {
-        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        confettiParticles.forEach(p => {
-          p.y += p.vy;
-          p.x += p.vx;
-          p.rot += p.vRot;
-          if (p.y > confettiCanvas.height) p.y = -15;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        confettiAnimId = requestAnimationFrame(renderConfetti);
-      }
-      renderConfetti();
-    }
-
-    function stopConfetti() {
-      cancelAnimationFrame(confettiAnimId);
-      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-    }
-
-    // Sự kiện nút bấm
-    btnStart.addEventListener("click", startRace);
-    btnReset.addEventListener("click", setupRace);
-
-    btnRestore.addEventListener("click", () => {
-      activeStudents = [...INITIAL_STUDENTS];
-      setupRace();
-    });
-
-    btnSound.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      btnSound.textContent = soundEnabled ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
-    });
-
-    document.getElementById("btn-replay-keep").addEventListener("click", () => {
-      setupRace();
-    });
-
-    document.getElementById("btn-replay-remove").addEventListener("click", () => {
-      if (lastWinner) {
-        activeStudents = activeStudents.filter(s => s.id !== lastWinner.id);
-        if (activeStudents.length === 0) {
-          activeStudents = [...INITIAL_STUDENTS];
-        }
-      }
-      setupRace();
-    });
-
-    // Khởi tạo lần đầu
-    setupRace();
-  </script>
-</body>
-</html>
+    const btnReset = document.getElementById("btn-reset
