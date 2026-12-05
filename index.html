@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -6,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>幸运赛鸭 - E班</title>
   <style>
-    /* Thiết lập chung và font chữ hỗ trợ tiếng Trung sắc nét */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -25,9 +23,8 @@
       overflow-x: hidden;
     }
 
-    /* Thanh tiêu đề và nút điều khiển chính */
     .header {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.95);
       width: 100%;
       max-width: 1100px;
       border-radius: 16px;
@@ -140,7 +137,6 @@
       padding: 9px 12px;
     }
 
-    /* Khung câu hỏi & đáp án tiếng Trung phía trên đường đua */
     .qa-panel {
       width: 100%;
       max-width: 1100px;
@@ -220,11 +216,10 @@
       display: block;
     }
 
-    /* Thanh đồng hồ bấm giờ & Top 3 dẫn đầu */
     .leaderboard-bar {
       width: 100%;
       max-width: 1100px;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.78);
       color: #fff;
       border-radius: 12px;
       padding: 8px 16px;
@@ -240,7 +235,7 @@
     .top3 {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
     }
 
@@ -251,7 +246,6 @@
       font-weight: 600;
     }
 
-    /* Đường đua dưới nước màu xanh dương */
     .track-wrapper {
       position: relative;
       width: 100%;
@@ -278,7 +272,6 @@
       to { background-position: -36px 0; }
     }
 
-    /* Vạch đích kẻ ca-rô */
     .finish-line {
       position: absolute;
       top: 0;
@@ -360,7 +353,7 @@
     }
 
     .duck-tag {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.95);
       color: #0f172a;
       padding: 3px 9px;
       border-radius: 999px;
@@ -391,7 +384,6 @@
       opacity: 1;
     }
 
-    /* Hộp thoại Modal chung */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -517,7 +509,6 @@
       font-size: 0.94rem;
     }
 
-    /* Giao diện bảng quản lý & chỉnh sửa câu hỏi */
     .editor-modal-card {
       max-width: 560px;
       text-align: left;
@@ -563,21 +554,6 @@
     .field textarea:focus {
       outline: none;
       border-color: #0284c7;
-    }
-
-    .editor-alert {
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      display: none;
-    }
-
-    .editor-alert.show {
-      display: block;
     }
 
     .q-manager-list {
@@ -657,7 +633,6 @@
 <body>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Thanh tiêu đề & nút điều khiển chính -->
   <div class="header">
     <div class="title-area">
       <h1>🦆 幸运赛鸭 (E班)</h1>
@@ -671,8 +646,7 @@
       <button class="btn-restore" id="btn-restore" style="display:none;">↩️ 恢复全部15人</button>
     </div>
   </div>
-
-  <!-- Khung câu hỏi & đáp án tiếng Trung ngay trên đường đua -->
+    <!-- Câu hỏi & đáp án tiếng Trung -->
   <div class="qa-panel">
     <div class="qa-top">
       <span class="qa-tag" id="qa-index-badge">第 1 / 5 题</span>
@@ -687,7 +661,6 @@
     <div class="qa-answer" id="qa-answer-text">答案：wù liú guǎn lǐ — 物流管理。</div>
   </div>
 
-  <!-- Thanh đồng hồ bấm giờ & Top 3 -->
   <div class="leaderboard-bar">
     <div>⏱️ 用时：<strong id="timer-display">0.0s</strong></div>
     <div class="top3" id="top3-display">
@@ -695,7 +668,6 @@
     </div>
   </div>
 
-  <!-- Khung đường đua dưới nước màu xanh dương -->
   <div class="track-wrapper" id="track-wrapper">
     <div class="water-waves"></div>
     <div class="finish-flag">终点</div>
@@ -703,7 +675,7 @@
     <div class="lanes" id="lanes-container"></div>
   </div>
 
-  <!-- Modal công bố người thắng cuộc kèm câu hỏi & 2 tùy chọn chơi lại -->
+  <!-- Bảng thông báo người chiến thắng -->
   <div class="modal-overlay" id="winner-modal">
     <div class="modal-card">
       <div class="winner-crown">👑🦆🎉</div>
@@ -727,15 +699,13 @@
     </div>
   </div>
 
-  <!-- Modal quản lý, thêm mới, sửa từng câu & xóa câu hỏi -->
+  <!-- Bảng thêm / sửa / xóa câu hỏi & đáp án tiếng Trung -->
   <div class="modal-overlay" id="editor-modal">
     <div class="modal-card editor-modal-card">
       <div class="editor-top">
         <h2>✏️ 修改 / 添加中文题目与答案</h2>
         <button class="btn-sm" id="btn-close-editor">✖ 关闭</button>
       </div>
-
-      <div class="editor-alert" id="editor-alert">请输入中文题目！</div>
 
       <div class="field">
         <label for="q-input">中文题目</label>
@@ -756,9 +726,7 @@
       <div class="q-manager-list" id="q-manager-list"></div>
     </div>
   </div>
-
-  <script>
-    // Danh sách 15 bạn (đã bỏ số 1, 6, 7, 16) - chỉ hiển thị tên tiếng Trung kèm số thứ tự
+    <script>
     const INITIAL_STUDENTS = [
       { id: 2,  name: "阮金安" },
       { id: 3,  name: "黄氏深" },
@@ -777,7 +745,6 @@
       { id: 19, name: "陈家一" }
     ];
 
-    // Bộ câu hỏi & đáp án tiếng Trung mặc định
     const DEFAULT_QA = [
       {
         q: "请说出“物流管理”的拼音和意思。",
@@ -803,7 +770,6 @@
 
     const QA_STORAGE_KEY = "duck_race_e_class_qa_v2";
 
-    // Đọc danh sách câu hỏi từ localStorage
     function loadQA() {
       try {
         const saved = localStorage.getItem(QA_STORAGE_KEY);
@@ -815,7 +781,6 @@
       return [...DEFAULT_QA];
     }
 
-    // Lưu danh sách câu hỏi vào localStorage
     function saveQA() {
       try {
         localStorage.setItem(QA_STORAGE_KEY, JSON.stringify(qaList));
@@ -846,4 +811,491 @@
     const lanesContainer = document.getElementById("lanes-container");
     const trackWrapper = document.getElementById("track-wrapper");
     const btnStart = document.getElementById("btn-start");
-    const btnReset = document.getElementById("btn-reset
+    const btnReset = document.getElementById("btn-reset");
+    const btnRestore = document.getElementById("btn-restore");
+    const btnSound = document.getElementById("btn-sound");
+    const activeCountEl = document.getElementById("active-count");
+    const timerDisplayEl = document.getElementById("timer-display");
+    const top3DisplayEl = document.getElementById("top3-display");
+
+    const qaIndexBadge = document.getElementById("qa-index-badge");
+    const qaQuestionText = document.getElementById("qa-question-text");
+    const qaAnswerText = document.getElementById("qa-answer-text");
+    const btnToggleAns = document.getElementById("btn-toggle-ans");
+
+    const winnerModal = document.getElementById("winner-modal");
+    const winnerIdEl = document.getElementById("winner-id");
+    const winnerNameEl = document.getElementById("winner-name");
+    const modalQTitle = document.getElementById("modal-q-title");
+    const modalQBody = document.getElementById("modal-q-body");
+    const modalABody = document.getElementById("modal-a-body");
+
+    const editorModal = document.getElementById("editor-modal");
+    const qInput = document.getElementById("q-input");
+    const aInput = document.getElementById("a-input");
+    const btnSaveQa = document.getElementById("btn-save-qa");
+    const btnCancelEdit = document.getElementById("btn-cancel-edit");
+    const qManagerList = document.getElementById("q-manager-list");
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQA() {
+      if (qaList.length === 0) {
+        qaIndexBadge.textContent = "无题目";
+        qaQuestionText.textContent = "点击“编辑题目”添加中文题目。";
+        qaAnswerText.textContent = "";
+        qaAnswerText.classList.remove("show");
+        modalQBody.textContent = "暂无题目";
+        modalABody.textContent = "";
+        modalABody.classList.remove("show");
+        return;
+      }
+
+      if (currentQIdx >= qaList.length) currentQIdx = 0;
+      if (currentQIdx < 0) currentQIdx = qaList.length - 1;
+
+      const cur = qaList[currentQIdx];
+      qaIndexBadge.textContent = `第 ${currentQIdx + 1} / ${qaList.length} 题`;
+      qaQuestionText.textContent = cur.q;
+      qaAnswerText.textContent = `答案：${cur.a || "（暂无答案）"}`;
+
+      modalQTitle.textContent = `当前题目（第 ${currentQIdx + 1} 题）：`;
+      modalQBody.textContent = cur.q;
+      modalABody.textContent = `答案：${cur.a || "（暂无答案）"}`;
+
+      if (showAns) {
+        qaAnswerText.classList.add("show");
+        modalABody.classList.add("show");
+        btnToggleAns.textContent = "🙈 隐藏答案";
+      } else {
+        qaAnswerText.classList.remove("show");
+        modalABody.classList.remove("show");
+        btnToggleAns.textContent = "👁️ 显示答案";
+      }
+    }
+
+    function renderManagerList() {
+      qManagerList.innerHTML = "";
+      if (qaList.length === 0) {
+        qManagerList.innerHTML = `<div style="color:#64748b; font-size:0.85rem;">还没有题目，在上方输入后保存。</div>`;
+        return;
+      }
+
+      qaList.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "q-row";
+        row.innerHTML = `
+          <div class="q-row-info">
+            <div class="q-row-q">${idx + 1}. ${escapeHtml(item.q)}</div>
+            <div class="q-row-a">答案：${escapeHtml(item.a || "无")}</div>
+          </div>
+          <div class="q-row-actions">
+            <button class="btn-edit-item" data-edit="${idx}">修改</button>
+            <button class="btn-del-item" data-del="${idx}">删除</button>
+          </div>
+        `;
+        qManagerList.appendChild(row);
+      });
+
+      qManagerList.querySelectorAll("[data-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.edit);
+          editingIdx = idx;
+          qInput.value = qaList[idx].q;
+          aInput.value = qaList[idx].a || "";
+          btnSaveQa.textContent = `💾 保存第 ${idx + 1} 题修改`;
+          btnCancelEdit.style.display = "inline-flex";
+          qInput.focus();
+        });
+      });
+
+      qManagerList.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.del);
+          qaList.splice(idx, 1);
+          if (editingIdx === idx) resetEditorForm();
+          if (currentQIdx >= qaList.length) currentQIdx = 0;
+          saveQA();
+          renderQA();
+          renderManagerList();
+        });
+      });
+    }
+
+    function resetEditorForm() {
+      editingIdx = null;
+      qInput.value = "";
+      aInput.value = "";
+      btnSaveQa.textContent = "💾 保存题目";
+      btnCancelEdit.style.display = "none";
+    }
+          function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playQuack() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        const now = audioCtx.currentTime;
+        const baseFreq = 260 + Math.random() * 90;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.75, now + 0.16);
+
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } catch (e) {}
+    }
+
+    function playWinFanfare() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          const start = audioCtx.currentTime + idx * 0.12;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setupRace() {
+      cancelAnimationFrame(animationId);
+      clearInterval(quackInterval);
+      isRacing = false;
+      winnerModal.classList.remove("show");
+      stopConfetti();
+
+      activeCountEl.textContent = activeStudents.length;
+      btnRestore.style.display = activeStudents.length < INITIAL_STUDENTS.length ? "inline-flex" : "none";
+      btnStart.disabled = activeStudents.length === 0;
+      timerDisplayEl.textContent = "0.0s";
+      top3DisplayEl.innerHTML = `<span>准备出发！</span>`;
+
+      const shuffled = shuffleArray(activeStudents);
+      lanesContainer.innerHTML = "";
+      racers = [];
+
+      shuffled.forEach((student) => {
+        const color = TAG_COLORS[student.id % TAG_COLORS.length];
+        const lane = document.createElement("div");
+        lane.className = "lane";
+
+        const racerEl = document.createElement("div");
+        racerEl.className = "duck-racer";
+        racerEl.style.left = "10px";
+
+        racerEl.innerHTML = `
+          <span class="duck-icon">🦆</span>
+          <span class="duck-tag" style="border-color: ${color};">
+            <span class="duck-num" style="background: ${color};">${student.id}</span>
+            <span>${student.name}</span>
+          </span>
+          <span class="duck-boost">🔥</span>
+        `;
+
+        lane.appendChild(racerEl);
+        lanesContainer.appendChild(lane);
+
+        racers.push({
+          ...student,
+          el: racerEl,
+          x: 10,
+          speed: 1.6 + Math.random() * 0.7
+        });
+      });
+    }
+
+    function getFinishX() {
+      const trackWidth = trackWrapper.clientWidth;
+      const finishOffset = window.innerWidth <= 640 ? 42 : 58;
+      return trackWidth - finishOffset;
+    }
+
+    function startRace() {
+      if (isRacing || racers.length === 0) return;
+      initAudio();
+      playQuack();
+
+      isRacing = true;
+      btnStart.disabled = true;
+      startTime = performance.now();
+
+      racers.forEach(r => r.el.classList.add("racing"));
+
+      quackInterval = setInterval(() => {
+        if (isRacing && Math.random() < 0.65) playQuack();
+      }, 900);
+
+      function step(now) {
+        if (!isRacing) return;
+
+        const elapsed = ((now - startTime) / 1000).toFixed(1);
+        timerDisplayEl.textContent = `${elapsed}s`;
+
+        const finishX = getFinishX();
+        let winner = null;
+
+        racers.forEach(r => {
+          if (Math.random() < 0.06) {
+            r.speed = 1.2 + Math.random() * 2.4;
+            if (r.speed > 2.9) {
+              r.el.classList.add("boosting");
+            } else {
+              r.el.classList.remove("boosting");
+            }
+          }
+
+          const scaleFactor = Math.max(0.65, finishX / 900);
+          r.x += r.speed * scaleFactor;
+
+          const racerWidth = r.el.offsetWidth || 120;
+          const nosePos = r.x + racerWidth * 0.65;
+
+          r.el.style.left = `${r.x}px`;
+
+          if (nosePos >= finishX && !winner) {
+            winner = r;
+          }
+        });
+
+        const sorted = [...racers].sort((a, b) => b.x - a.x);
+        const topHtml = sorted.slice(0, 3).map((r, i) => {
+          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
+          return `<span class="badge-rank">${medal} ${r.id}.${r.name}</span>`;
+        }).join("");
+        top3DisplayEl.innerHTML = topHtml;
+
+        if (winner) {
+          finishRace(winner);
+          return;
+        }
+
+        animationId = requestAnimationFrame(step);
+      }
+
+      animationId = requestAnimationFrame(step);
+    }
+
+    function finishRace(winner) {
+      isRacing = false;
+      clearInterval(quackInterval);
+      racers.forEach(r => {
+        r.el.classList.remove("racing");
+        r.el.classList.remove("boosting");
+      });
+
+      lastWinner = winner;
+      playWinFanfare();
+      launchConfetti();
+
+      winnerIdEl.textContent = `${winner.id} 号`;
+      winnerNameEl.textContent = winner.name;
+
+      showAns = false;
+      renderQA();
+
+      setTimeout(() => {
+        winnerModal.classList.add("show");
+      }, 350);
+    }
+
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const ctx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      confettiParticles = [];
+      const colors = ["#facc15", "#ef4444", "#3b82f6", "#10b981", "#ec4899", "#f97316"];
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.5 + Math.random() * 4,
+          vx: -1.5 + Math.random() * 3,
+          rot: Math.random() * 360,
+          vRot: -4 + Math.random() * 8
+        });
+      }
+
+      function renderConfetti() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiParticles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vRot;
+          if (p.y > confettiCanvas.height) p.y = -15;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      }
+      renderConfetti();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    btnStart.addEventListener("click", startRace);
+    btnReset.addEventListener("click", setupRace);
+
+    btnRestore.addEventListener("click", () => {
+      activeStudents = [...INITIAL_STUDENTS];
+      setupRace();
+    });
+
+    btnSound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      btnSound.textContent = soundEnabled ? "🔊 声音" : "🔇 静音";
+    });
+
+    document.getElementById("btn-replay-keep").addEventListener("click", () => {
+      setupRace();
+    });
+
+    document.getElementById("btn-replay-remove").addEventListener("click", () => {
+      if (lastWinner) {
+        activeStudents = activeStudents.filter(s => s.id !== lastWinner.id);
+        if (activeStudents.length === 0) {
+          activeStudents = [...INITIAL_STUDENTS];
+        }
+      }
+      setupRace();
+    });
+
+    document.getElementById("btn-prev-q").addEventListener("click", () => {
+      if (qaList.length === 0) return;
+      currentQIdx = (currentQIdx - 1 + qaList.length) % qaList.length;
+      showAns = false;
+      renderQA();
+    });
+
+    document.getElementById("btn-next-q").addEventListener("click", () => {
+      if (qaList.length === 0) return;
+      currentQIdx = (currentQIdx + 1) % qaList.length;
+      showAns = false;
+      renderQA();
+    });
+
+    document.getElementById("btn-rand-q").addEventListener("click", () => {
+      if (qaList.length <= 1) return;
+      let next = currentQIdx;
+      while (next === currentQIdx) {
+        next = Math.floor(Math.random() * qaList.length);
+      }
+      currentQIdx = next;
+      showAns = false;
+      renderQA();
+    });
+
+    btnToggleAns.addEventListener("click", () => {
+      showAns = !showAns;
+      renderQA();
+    });
+
+    document.getElementById("btn-modal-ans").addEventListener("click", () => {
+      showAns = !showAns;
+      renderQA();
+    });
+
+    document.getElementById("btn-open-editor").addEventListener("click", () => {
+      resetEditorForm();
+      renderManagerList();
+      editorModal.classList.add("show");
+    });
+
+    document.getElementById("btn-close-editor").addEventListener("click", () => {
+      editorModal.classList.remove("show");
+    });
+
+    btnCancelEdit.addEventListener("click", resetEditorForm);
+
+    btnSaveQa.addEventListener("click", () => {
+      const qVal = qInput.value.trim();
+      const aVal = aInput.value.trim();
+      if (!qVal) {
+        alert("请输入中文题目！");
+        return;
+      }
+
+      if (editingIdx !== null && qaList[editingIdx]) {
+        qaList[editingIdx] = { q: qVal, a: aVal };
+        currentQIdx = editingIdx;
+      } else {
+        qaList.push({ q: qVal, a: aVal });
+        currentQIdx = qaList.length - 1;
+      }
+
+      saveQA();
+      showAns = false;
+      resetEditorForm();
+      renderQA();
+      renderManagerList();
+    });
+
+    document.getElementById("btn-reset-qa").addEventListener("click", () => {
+      qaList = [...DEFAULT_QA];
+      currentQIdx = 0;
+      showAns = false;
+      saveQA();
+      resetEditorForm();
+      renderQA();
+      renderManagerList();
+    });
+
+    renderQA();
+    setupRace();
+  </script>
+</body>
+</html>
